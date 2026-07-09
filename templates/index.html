@@ -7,7 +7,16 @@
         <input type="submit" value="login">
 
     </form>
-
+    <h2>this is my file upload part</h2>
+    <form method="POST" action="{{url_for('file_upload')}}" enctype="multipart/form-data">
+        <input type="file" name="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel, text/plain"><br>
+        <input type="submit" value="Upload">
+    </form>
+    <h2>convert to csv file</h2>
+    <form method="POST" action="{{url_for('convert_to_csv')}}" enctype="multipart/form-data">
+        <input type="file" name="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"><br>
+        <input type="submit" value="Upload">
+    </form>
     <p>hi this is my flask app bsdk</p>
     <p>welcome mr {{first_name}} {{second_name}} bsdk</p>
     <ul>
