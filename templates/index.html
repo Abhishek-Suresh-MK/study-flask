@@ -17,6 +17,11 @@
         <input type="file" name="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"><br>
         <input type="submit" value="Upload">
     </form>
+    <h2>convert to csv file two</h2>
+    <form method="POST" action="{{url_for('convert_to_csv_two')}}" enctype="multipart/form-data">
+        <input type="file" name="file" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"><br>
+        <input type="submit" value="Upload">
+    </form>
     <p>hi this is my flask app bsdk</p>
     <p>welcome mr {{first_name}} {{second_name}} bsdk</p>
     <ul>
@@ -26,4 +31,30 @@
     </ul>
     <p>{{first_name}}</p>
     <a href="{{url_for('about')}}">click here for about page</a>
+
+    <h2>this is my post json testing part</h2>
+    <button id="post_js" >SEnd post request</button>
+
+    <script type="text/javascript">
+        const postButton=document.getElementById("post_js")
+        const jsonData={
+            greeting:"hello",
+            name:"abhishek"
+        }
+        postButton.addEventListener('click',()=> {
+            fetch('{{url_for("post_json")}}', {
+                method:"POST",
+                headers:{
+                    'Content-Type':'application/json;charset=utf-8'
+                },
+                body:JSON.stringify(jsonData)
+            })
+            .then(response=>response.json())
+            .then(data=> console.log('Success:',data))
+            .catch((error) => {
+                console.error('Error:',error)
+            })
+
+        });
+    </script>
 {%endblock %}

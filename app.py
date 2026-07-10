@@ -1,5 +1,7 @@
-from flask import Flask,render_template,redirect,url_for,request,Response
+from flask import Flask,render_template,redirect,url_for,request,Response,send_from_directory
 import pandas as pd
+import os
+import uuid
 
 app=Flask(__name__,template_folder='templates')
 
@@ -49,6 +51,32 @@ def convert_to_csv():
             return response
         else:
             return "invalid file type"
+
+@app.route('/convert_to_csv_two', methods=['GET','POST'])
+def convert_to_csv_two():
+    if request.method == 'GET':
+        return render_template('index.html')
+    if request.method == 'POST':
+        file = request.files['file']
+        if file.content_type=='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' or file.content_type=='application/vnd.ms-excel':
+            df=pd.read_excel(file)
+            if not os.path.exists('downloads'):
+                os.mkdir('downloads')
+            filename=f'{uuid.uuid4()}.csv'
+            df.to_csv(os.path.join('downloads',filename))
+            return render_template('download.html', filename=filename)
+@app.route('/download/<filename>')
+def download(filename):
+    return send_from_directory('downloads', filename, download_name='result.csv')
+
+@app.route('/post_json',methods=['POST'])
+def post_json():
+    greeting=request.json['greeting']
+    name=request.json['name']
+    with open('text.txt','w') as f:
+        f.write(f'{greeting}, {name}!')
+    return {'message':'data has been transferred successfully'}
+    
 @app.template_filter('custom_filter')
 def custom_filter(s):
     return ''.join(c.upper() if i%2==0 else c.lower() for i,c in enumerate(s))
