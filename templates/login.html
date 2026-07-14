@@ -1,0 +1,10 @@
+{% extends "base.html"%}
+{%block title%}login{%endblock%}
+{% block content%}
+    <h1>this is login page</h1>
+    <form action="{{url_for('login')}}" method="POST">
+        <input type="text" name="id" placeholder="enter your id">
+        <input type="password" name="password" placeholder="enter password">
+        <input type="submit" value="login">
+    </form>
+{%endblock %}
