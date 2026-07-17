@@ -1,0 +1,34 @@
+{% extends "base.html"%}
+{%block title%}index page{%endblock%}
+{% block content%}
+    <h1>this is index page</h1>
+    <h2>students list</h2>
+    <ul>
+        {% for person in people %}
+            <li>{{ person }}<button onclick="deletePerson({{person.pid}})">DELETE</button><a href="{{url_for('details',pid=person.pid)}}">click me for details</a></li>
+        {% endfor %}
+    </ul>
+    <h2>new student posting</h2>
+    <form action="{{url_for('index')}}" method="POST">
+        <input type="text" name="name" placeholder="enter name"><br>
+        <input type="number" name="age" placeholder="enter age"><br>
+        <input type="job" name="job" placeholder="enter job"><br>
+        <input type="submit" value="create">
+    </form>
+    <script type="text/javascript">
+        function deletePerson(pid){
+            fetch("{{url_for('delete',pid=pid)}}"+pid,{
+                method:'DELETE'
+            }).then(response=>{
+                if(response.ok){
+                    window.location.reload();
+                }else{
+                    console.error('failed to delete',pid)
+                }
+            })
+                .catch(error=>{
+                    console.error('error during fetching',error);
+                })
+        }
+    </script>
+{% endblock %}
