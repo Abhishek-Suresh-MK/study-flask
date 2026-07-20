@@ -1,12 +1,17 @@
 from app import db
-class Person(db.Model):
+from flask_login import UserMixin
+class User(db.Model,UserMixin):
 
-    __tablename__="people"
+    __tablename__="users"
 
-    pid=db.Column(db.Integer,primary_key=True)
-    name=db.Column(db.Text,nullable=False)
-    age=db.Column(db.Integer)
-    job=db.Column(db.Text)
+    uid=db.Column(db.Integer,primary_key=True)
+    username=db.Column(db.String,nullable=False)
+    password=db.Column(db.String,nullable=False)
+    role=db.Column(db.String)
+    description=db.Column(db.String)
 
     def __repr__(self):
-        return f"the name is {self.name} the age is {self.age}"
+        return f"<the name is {self.username} the role is {self.role}>"
+    
+    def get_id(self):
+        return self.uid
