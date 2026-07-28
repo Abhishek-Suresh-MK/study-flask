@@ -1,0 +1,7 @@
+i completed my flask tutorial and launched it into a remote vm
+created ec2
+connected to the instance
+installed docker
+transfered image
+i loaded and ran it
+ 
