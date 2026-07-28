@@ -1,0 +1,13 @@
+{% extends "base.html"%}
+{%block title%}index page{%endblock%}
+{% block content%}
+    <h3>this is index page</h3>
+    {% for todo in todos %}
+    <ul>
+        <li>{{ todo }}</li>
+    </ul>
+    {% endfor %}
+    <a href="{{url_for('todos.create')}}">create</a>
+    <a href="{{url_for('core.index')}}">home</a>
+    
+{% endblock %}

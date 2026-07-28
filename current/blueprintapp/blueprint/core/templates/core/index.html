@@ -1,0 +1,9 @@
+{% extends "base.html"%}
+{%block title%}core page{%endblock%}
+{% block content%}
+    <h3>this is core page</h3>
+    <a href="{{url_for('todos.index')}}">todos</a>
+    <a href="{{url_for('people.index')}}">people</a>
+    
+    
+{% endblock %}

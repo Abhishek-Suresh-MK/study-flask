@@ -1,0 +1,13 @@
+{% extends "base.html"%}
+{%block title%}index page{%endblock%}
+{% block content%}
+    <h3>this is index page</h3>
+    <form action="{{url_for('people.create')}}" method="POST">
+        <input type="text" name="name" placeholder="enter name" required="required">
+        <input type="number" name="age" placeholder="enter age">
+        <input type="text" name="job" placeholder="enter job">
+        <input type="submit" value="enter">
+    </form>
+    
+    
+{% endblock %}
